@@ -117,3 +117,6 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// Add React Native Vector Icons
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
