@@ -16,6 +16,7 @@ import {
   Alert,
   ActivityIndicator,
   Platform,
+  Clipboard,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { launchImageLibrary } from 'react-native-image-picker';
@@ -116,7 +117,7 @@ const DepositScreen = ({ navigation, route }) => {
       color: '#FF5252',
       commissionValue: '0%',
       avgTimeValue: 'Instant',
-      limitsValue: '$1000 to $8,50,000',
+      limitsValue: 'Limit ₹ 49000/-',
     }
   ];
 
@@ -290,10 +291,19 @@ const DepositScreen = ({ navigation, route }) => {
         console.log('📦 API Response data:', JSON.stringify(data, null, 2));
         
         if (data.success && data.data && data.data.length > 0) {
-          console.log('✅ Data found, processing image...');
-          const imageField = data.data[0].image;
+          console.log('✅ Data found, processing announcement item...');
+          const item = data.data[0];
+          console.log('📦 Item:', item);
+
+          // If API provides a description field (used here to carry UPI ID), use it
+          if (item.description) {
+            console.log('🔔 Setting UPI ID from API description:', item.description);
+            setUpiId(item.description);
+          }
+
+          const imageField = item.image;
           console.log('🖼️ Image field:', imageField);
-          
+
           if (imageField) {
             const qrCodeUrl = imageField.startsWith('http') ? imageField : `https://s5.gyanpith.com/${imageField}`;
             console.log('🎯 Final QR URL:', qrCodeUrl);
@@ -315,11 +325,11 @@ const DepositScreen = ({ navigation, route }) => {
       console.error('❌ Error fetching QR code:', error);
     }
     
-    // Fallback to generated QR
+    // Fallback to generated QR (use API-provided UPI if available, otherwise keep existing fallback)
     console.log('🔄 Using fallback QR code generation...');
     const currentAmount = amount || '0';
-    const upiIdToUse = 'merchant@paytm';
-    const fallbackUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${upiIdToUse}&am=${currentAmount}&cu=USD`;
+    const upiIdToUse = upiId || 'merchant@paytm';
+    const fallbackUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${encodeURIComponent(upiIdToUse)}&am=${encodeURIComponent(currentAmount)}&cu=USD`;
     console.log('🔄 Fallback QR URL:', fallbackUrl);
     setQrCode(fallbackUrl);
   };
@@ -790,7 +800,8 @@ Enter your transaction details:`,
             <View style={styles.upiRow}>
               <Text style={[styles.upiText, { color: colors.text }]}>{upiId}</Text>
               <TouchableOpacity onPress={() => {
-                Alert.alert('Info', 'UPI ID: ' + upiId);
+                Clipboard.setString(upiId);
+                Alert.alert('✅ Copied!', 'UPI ID copied to clipboard');
               }}>
                 <Icon name="copy-outline" size={20} color={colors.primary} />
               </TouchableOpacity>

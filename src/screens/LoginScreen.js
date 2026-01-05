@@ -115,7 +115,7 @@ const LoginScreen = ({ navigation }) => {
       {/* Header */}
       <View style={[styles.header, { backgroundColor: colors.background }]}>
         <Image 
-          source={require('../assets/trading_logo.png')} 
+          source={require('../assets/trading_logo.jpeg')} 
           style={styles.headerLogo}
           resizeMode="contain"
         />

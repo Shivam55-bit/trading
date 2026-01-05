@@ -811,8 +811,7 @@ const WalletScreen = ({ navigation }) => {
             </Text>
           )}
           
-          <Text style={[styles.transactionDate, { color: colors.textTertiary }]}>{item.date}</Text>
-          <Text style={[styles.transactionReference, { color: colors.textTertiary }]}>Ref: {item.reference}</Text>
+          {/* Date/time hidden as requested */}
         </View>
 
         <View style={styles.transactionRight}>

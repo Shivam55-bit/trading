@@ -108,7 +108,10 @@ const TradesScreen = ({ navigation }) => {
       
       if (summaryResponse?.success) {
         const data = summaryResponse.data;
+        
+        // Use the same balance logic as HistoryScreen: data.actualBalance
         setWalletBalance(data.actualBalance || 0);
+        console.log('TradesScreen - Balance (same as HistoryScreen):', data.actualBalance);
       } else {
         setWalletBalance(0);
       }
@@ -325,9 +328,6 @@ const TradesScreen = ({ navigation }) => {
           </TouchableOpacity>
           <TouchableOpacity style={styles.headerIcon}>
             <Icon name="arrow-down" size={24} color={colors.primary} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.headerIcon}>
-            <Icon name="calendar" size={24} color={colors.primary} />
           </TouchableOpacity>
         </View>
       </View>

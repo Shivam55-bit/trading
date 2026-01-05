@@ -85,6 +85,12 @@ android {
         versionCode 1
         versionName "1.0"
     }
+    // Packaging options: pickFirst duplicate generated assets to avoid resource merge conflicts
+    packagingOptions {
+        // Accept first occurrence of trading logo generated with different extensions
+        pickFirst '**/src_assets_trading_logo.png'
+        pickFirst '**/src_assets_trading_logo.jpeg'
+    }
     signingConfigs {
         debug {
             storeFile file('debug.keystore')

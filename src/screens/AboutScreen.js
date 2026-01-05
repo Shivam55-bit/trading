@@ -32,7 +32,7 @@ const AboutScreen = ({ navigation }) => {
         {/* Logo */}
         <View style={styles.logoContainer}>
           <Image
-            source={require('../assets/trading_logo.png')}
+            source={require('../assets/trading_logo.jpeg')}
             style={styles.logo}
             resizeMode="contain"
           />

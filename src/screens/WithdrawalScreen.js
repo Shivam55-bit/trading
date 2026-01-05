@@ -288,7 +288,7 @@ const WithdrawalScreen = ({ navigation }) => {
           <Text style={[styles.methodName, { color: colors.text }]}>{method.name}</Text>
           <View style={styles.methodBadges}>
             <View style={[styles.feeBadge, { backgroundColor: `${colors.primary}26` }]}>
-              <Text style={[styles.feeText, { color: colors.primary }]}>Fee: {method.fee}</Text>
+              {/* <Text style={[styles.feeText, { color: colors.primary }]}>Fee: {method.fee}</Text> */}
             </View>
             <View style={[styles.timeBadge, { backgroundColor: `${colors.textSecondary}26` }]}>
               <Icon name="time-outline" size={10} color={colors.textSecondary} />

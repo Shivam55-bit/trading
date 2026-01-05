@@ -18,6 +18,7 @@ import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 import SettingScreen from '../screens/SettingScreen';
 import WalletScreen from '../screens/WalletScreen';
 import ReferralScreen from '../screens/ReferralScreen';
+import WithdrawalReferralScreen from '../screens/WithdrawalReferralScreen';
 import DepositScreen from '../screens/DepositScreen';
 import WithdrawalScreen from '../screens/WithdrawalScreen';
 import EditProfileScreen from '../screens/EditProfileScreen';
@@ -106,6 +107,14 @@ const AppNavigator = () => {
       <Stack.Screen
         name="Referral"
         component={ReferralScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="WithdrawalReferralScreen"
+        component={WithdrawalReferralScreen}
         options={{
           headerShown: false,
         }}

@@ -137,9 +137,27 @@ const HistoryScreen = ({ navigation }) => {
         setTotalCommission(0);
       }
       
-      // Fetch User Trades API
+      // Fetch User Trades API - Only if user has deposited money
       console.log('🔗 Fetching User Trades API...');
-      const tradesResponse = await userTradesAPI.getUserTrades().catch(err => {
+      
+      // Check if user has made any deposits
+      const hasDeposited = (summaryResponse?.data?.totalDeposited || 0) > 0;
+      const hasBalance = (summaryResponse?.data?.actualBalance || 0) > 0;
+      
+      console.log('💰 User Deposit Check:');
+      console.log('- Total Deposited:', summaryResponse?.data?.totalDeposited || 0);
+      console.log('- Current Balance:', summaryResponse?.data?.actualBalance || 0);
+      console.log('- Has Deposited:', hasDeposited);
+      console.log('- Has Balance:', hasBalance);
+      
+      if (!hasDeposited) {
+        console.log('❌ User has not deposited any amount - No trades to show');
+        setTransactions([]);
+        setFilteredTransactions([]);
+        return;
+      }
+      
+      const tradesResponse = await userTradesAPI.getUserTrades({ limit: 1000 }).catch(err => {
         console.log('User Trades API error:', err);
         return null;
       });
@@ -453,12 +471,6 @@ const HistoryScreen = ({ navigation }) => {
           </View>
         </View>
         <View style={styles.headerRight}>
-          <TouchableOpacity 
-            style={[styles.calendarButton, selectedDate && styles.calendarButtonActive]}
-            onPress={() => setShowDatePicker(true)}
-          >
-            <Icon name="calendar" size={20} color={selectedDate ? '#FFFFFF' : colors.primary} />
-          </TouchableOpacity>
           <TouchableOpacity style={styles.menuButton}>
             <Icon name="arrow-down" size={24} color={colors.primary} />
           </TouchableOpacity>
@@ -672,7 +684,7 @@ const HistoryScreen = ({ navigation }) => {
         </View>
       ) : (
         <FlatList
-          data={walletBalance > 0 ? filteredTransactions : []}
+          data={(totalDeposit || 0) > 0 ? filteredTransactions : []}
           renderItem={renderHistoryItem}
           keyExtractor={(item) => item.id}
           contentContainerStyle={{ paddingBottom: 1 }}
@@ -688,9 +700,9 @@ const HistoryScreen = ({ navigation }) => {
           ListEmptyComponent={
             <View style={styles.emptyContainer}>
               <Text style={styles.emptyText}>
-                {walletBalance > 0 
+                {(totalDeposit || 0) > 0 
                   ? "No trades found. Trade history will appear here when available."
-                  : "Add balance to your wallet to start trading and view transaction history."
+                  : "Please deposit money to your wallet to start trading and view transaction history."
                 }
               </Text>
             </View>

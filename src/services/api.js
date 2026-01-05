@@ -167,6 +167,9 @@ export const userAPI = {
   createWithdrawal: (withdrawalData) => apiClient.post('/user/withdrawals', withdrawalData),
   getWithdrawals: () => apiClient.get('/user/withdrawals'),
   
+  // Referral Withdrawal APIs (specific endpoint for referral withdrawals)
+  requestReferralWithdrawal: (withdrawalData) => apiClient.post('/user/referral-withdrawal/request', withdrawalData),
+  
   // Get referrer details (who referred this user)
   getReferrer: () => apiClient.get('/user/my-referrer'),
   
@@ -175,6 +178,9 @@ export const userAPI = {
   
   // Get a user by ID (for fetching referrer details as fallback)
   getUserById: (userId) => apiClient.get(`/users/${userId}`),
+  
+  // Referral Balance APIs
+  getReferralBalance: () => apiClient.get('/user/referral-balance'),
 };
 
 // ==================== Transactions APIs ====================
@@ -214,6 +220,8 @@ export const referralAPI = {
   
   // Get my referrals with levels and earnings
   getMyReferrals: () => apiClient.get('/user/my-referrals'),
+  // Get my earnings and commission breakdown (backend: /referrals/my-earnings)
+  getMyEarnings: () => apiClient.get('/referrals/my-earnings'),
 };
 
 // ==================== User Summary APIs ====================
@@ -231,7 +239,8 @@ export const tradesAPI = {
 // ==================== User Trades APIs ====================
 export const userTradesAPI = {
   // Get user trades data (new user-specific endpoint)
-  getUserTrades: () => apiClient.get('/user/trades'),
+  // Accept optional params (e.g. { limit: 1000 }) and pass them to the request
+  getUserTrades: (params = {}) => apiClient.get('/user/trades', { params }),
 };
 
 // ==================== Admin APIs (if user is admin) ====================
